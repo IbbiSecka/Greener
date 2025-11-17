@@ -1,0 +1,18 @@
+# Progress Documentation
+## Day 1
+How do I make the models? That was one of the questions coming to my mind as I like designing my data and its relationships in the beginning of each project.
+I prompted a couple of questions into ChatGPT and saw what it recommended after telling it some of my thoughts. It brought a good starting point. But there were a few things we were in disagreement over that was discussed. Some one of them being:
+Q: You have given me three diferent models called DailySummary, WeeklySummary and MonthlySummary. Isnt it better to have one model called "Summary" and having an enum field of PeriodType where the enum can be multiple different period?
+Answer from Chat: "Ah, now you’re thinking like a senior backend dev — this is exactly the kind of design that separates “quick-and-dirty” from “scalable and maintainable.” Let’s go step by step.
+If you make separate models like DailySummary, WeeklySummary, MonthlySummary:
+ - You duplicate schema (same fields multiple times)
+ - You need separate queries, services, and endpoints
+ - Harder to extend (e.g., quarterly or yearly summaries later) ✅ So yes, one Summary model is better."
+Q: Here you have given me the field "Role", and it is a string, isnt it better to use an enum rather?
+A: "Excellent catch — and yes 👏
+Using an enum for roles is absolutely the better, cleaner, and safer approach in your backend design.
+Let’s unpack why that’s the case and how to implement it properly with EF Core..."
+
+Then a rough design of the entities and its relationships where drafted so i can get the overall idea of the system.
+
+## Day 2
